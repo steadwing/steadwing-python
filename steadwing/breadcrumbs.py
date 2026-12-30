@@ -46,13 +46,18 @@ def unmark_sdk_call():
     _in_sdk_call.active = False
 
 
+def is_sdk_call() -> bool:
+    """Whether the current thread is making an SDK-internal HTTP call."""
+    return getattr(_in_sdk_call, "active", False)
+
+
 def _patched_request(original_fn: Any):
     """Create a patched request function that records HTTP breadcrumbs."""
 
     def wrapper(self: Any, method: str, url: str, body: Any = None, headers: Any = None, **kwargs: Any) -> Any:
         if headers is None:
             headers = {}
-        if getattr(_in_sdk_call, "active", False):
+        if is_sdk_call():
             return original_fn(self, method, url, body=body, headers=headers, **kwargs)
         start = time.time()
         try:

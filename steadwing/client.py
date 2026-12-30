@@ -11,6 +11,8 @@ from typing import Any
 from steadwing.breadcrumbs import patch_http_client
 from steadwing.hooks import patch_hooks
 from steadwing.integrations.asyncio_hook import patch_asyncio
+from steadwing.integrations.httpx import patch_httpx
+from steadwing.integrations.urllib3 import patch_urllib3
 from steadwing.logging_handler import install_logging_handler
 from steadwing.transport import Transport
 from steadwing.types import base_event, build_runtime_info
@@ -60,6 +62,10 @@ class SteadwingClient:
 
         # Patch http.client for breadcrumbs
         patch_http_client()
+
+        # HTTP libraries that bypass http.client.request()
+        patch_urllib3()
+        patch_httpx()
 
         # Capture unhandled errors from asyncio tasks / event loop
         patch_asyncio(on_exception=self._handle_exception)

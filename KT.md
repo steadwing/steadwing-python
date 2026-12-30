@@ -33,7 +33,7 @@ Each event also includes some runtime info, collected once at startup: Python ve
 | Uncaught exceptions | `hooks.py` | Replaces `sys.excepthook` and wraps `threading.Thread.run` |
 | Async errors | `integrations/asyncio_hook.py` | Sets an exception handler on event loops |
 | Logs | `logging_handler.py` | Adds a handler to the root logger |
-| HTTP breadcrumbs | `breadcrumbs.py` | Monkey-patches `http.client` |
+| HTTP breadcrumbs | `breadcrumbs.py`, `integrations/urllib3.py`, `integrations/httpx.py` | Monkey-patches `http.client`, urllib3 2.x (used by `requests`) and httpx |
 | FastAPI / Django / Flask | `integrations/` | Adds middleware, signal handlers or wrappers so request info (method, path, headers) is attached |
 | SQLAlchemy / Django ORM | `integrations/` | Records DB queries as breadcrumbs |
 
